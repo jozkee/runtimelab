@@ -5,12 +5,16 @@
     "rollForward": "major"
   },
   "tools": {
+<<<<<<< HEAD
     "dotnet": "10.0.100",
     "runtimes": {
       "dotnet": [
         "$(MicrosoftNETCoreAppVersion)"
       ]
     }
+=======
+    "dotnet": "7.0.102"
+>>>>>>> d660801993b (Setup experiment to not depend on dotnet/runtime)
   },
   "msbuild-sdks": {
     "Microsoft.DotNet.Arcade.Sdk": "11.0.0-beta.25626.7"
