@@ -11,22 +11,22 @@ namespace System.IO.StreamSourceGeneration.Tests
     public class GeneratedCodeFunctionalTests
     {
         [Fact]
-        public void StreamThatImplementsNothingThrowsOnAllGeneratedMethods()
+        public async Task StreamThatImplementsNothingThrowsOnAllGeneratedMethods()
         {
             using Stream s = new StreamThatImplementsNothing();
             byte[] dummyBuffer = Array.Empty<byte>();
 
             Assert.Throws<NotSupportedException>(() => s.Read(dummyBuffer.AsSpan()));
             Assert.Throws<NotSupportedException>(() => s.Read(dummyBuffer, 0, 0));
-            Assert.ThrowsAsync<NotSupportedException>(() => s.ReadAsync(dummyBuffer.AsMemory(), CancellationToken.None).AsTask());
-            Assert.ThrowsAsync<NotSupportedException>(() => s.ReadAsync(dummyBuffer, 0, 0, CancellationToken.None));
+            await Assert.ThrowsAsync<NotSupportedException>(() => s.ReadAsync(dummyBuffer.AsMemory(), CancellationToken.None).AsTask());
+            await Assert.ThrowsAsync<NotSupportedException>(() => s.ReadAsync(dummyBuffer, 0, 0, CancellationToken.None));
             Assert.Throws<NotSupportedException>(() => s.BeginRead(dummyBuffer, 0, 0, null, null));
             Assert.Throws<NotSupportedException>(() => s.EndRead(null));
 
             Assert.Throws<NotSupportedException>(() => s.Write(dummyBuffer.AsSpan()));
             Assert.Throws<NotSupportedException>(() => s.Write(dummyBuffer, 0, 0));
-            Assert.ThrowsAsync<NotSupportedException>(() => s.WriteAsync(dummyBuffer.AsMemory(), CancellationToken.None).AsTask());
-            Assert.ThrowsAsync<NotSupportedException>(() => s.WriteAsync(dummyBuffer, 0, 0, CancellationToken.None));
+            await Assert.ThrowsAsync<NotSupportedException>(() => s.WriteAsync(dummyBuffer.AsMemory(), CancellationToken.None).AsTask());
+            await Assert.ThrowsAsync<NotSupportedException>(() => s.WriteAsync(dummyBuffer, 0, 0, CancellationToken.None));
             Assert.Throws<NotSupportedException>(() => s.BeginWrite(dummyBuffer, 0, 0, null, null));
             Assert.Throws<NotSupportedException>(() => s.EndWrite(null));
 
